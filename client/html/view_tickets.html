@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <link rel="stylesheet" href="../css/view_ticket.css">
+  <link rel="stylesheet" href="../css/header.css">
+
+  <script src="../js/view_tickets.js" defer></script>
+</head>
+<body>
+     <header>
+        <div class="logo_user_container">
+            <div class="logo">
+                <img src="../icons/support_logo.png" alt="tbz support logo">
+                <p>PublicaAI Support</p>
+            </div>
+            <div class="user desktop">
+                <select name="user_detail" id="user_detail">
+                    <button>
+                        <selectedcontent>
+
+                        </selectedcontent>
+                    </button>
+                    <option class="hidden" value="user_name">
+                        <p class="first_letter">J</p>
+                        <p class="full_name">Jamie Okafor</p>
+                    </option>
+                    <option class="logout" value="logout">log out</option>
+                </select>
+            </div>
+            
+            <div class="mobile">
+                <p class="first_letter">J</p>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="./view_tickets.html">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" aria-label="View tickets icon">
+                                <rect x="4" y="4.5" width="16" height="15" rx="2.2" />
+                                <path d="M8 9h8M8 13h8M8 17h5" />
+                            </svg>
+                        </div>
+                        <p>View tickets</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" aria-label="Ticket history icon">
+                                <circle cx="12" cy="12" r="8.5" />
+                                <path d="M12 7v5l3.5 2" />
+                            </svg>
+                        </div>
+                        <p>History</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="./open_ticket.html">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" aria-label="Open ticket icon">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                        </div>
+                        <p>Open ticket</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="./faq.html">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" aria-label="FAQ icon">
+                                <circle cx="12" cy="12" r="8.5" />
+                                <path d="M9.8 9a2.3 2.3 0 1 1 4.1 1.4c-.9 1-1.9 1.2-1.9 2.8M12 16.8v.1" />
+                            </svg>
+                        </div>
+                        <p>FAQ</p>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+  <main>
+    <div class="main_head">
+      <div class="view_tickets">
+        <h1>View Tickets</h1>
+        <p>Follow up on your support requests.</p>
+      </div>
+      <a href="./open_ticket.html" class="open_ticket">
+        +
+        New ticket
+      </a>
+    </div>
+
+    <div class="search_bar">
+      <input type="text" id="search" placeholder="Search by ticket ID, subject, or keyword">
+    </div>
+    <div class="status_container">
+      <p><strong>Status</strong></p>
+      <div id="status_items" class="status_items">
+        <div data-status="all" class="status_item active"><p>all <span id="all_number"></span></p></div>
+        <div data-status="open" class="status_item"><p>Open <span id="open_number"></span></p></div>
+        <div data-status="in progress" class="status_item"><p>In progress <span id="inprogress_number"></span></p></div>
+        <div data-status="resolved" class="status_item"><p>Resolved <span id="resolved_number"></span></p></div>
+      </div>
+    </div>
+    <div class="tickets_container">
+      <div class="tickets_head desktop">
+        <p class="tickets">Tickets</p>
+        <p class="status">Status</p>
+        <p class="created_at">Created</p>
+        <p class="last_update">Last Update</p>
+      </div>
+      <div id="tickets_table" class="tickets_table">
+        <div class="loading........"></div>
+      </div>
+    </div>
+
+    <div class="num_of_ticket"> 
+      <p id="showing"></p>
+      <button>Next</button>
+    </div>
+  </main>
+</body>
+</html>
