@@ -10,8 +10,10 @@ from schemas import (
 )
 from auth import hash_password, verify_password, DUMMY_HASH
 
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 def get_db():
     db = SessionLocal()
