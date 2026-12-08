@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket history | PublicaAI Support</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/history.css">
+    <script type="module" src="../js/history.js"></script>
+</head>
+<body>
+    <header>
+        <div class="subheader">
+            <a class="logo" href="view_tickets.html">
+                <img src="../images/support_logo.png" alt="PublicaAI Support logo">
+                PublicaAI Support
+            </a>
+            <input id="header_search" type="search" placeholder="Search tickets" aria-label="Search ticket history">
+            <div class="profile"><span id="avatar">U</span><span id="username">User</span><button id="logout" type="button">Log out</button></div>
+        </div>
+        <nav>
+            <a href="view_tickets.html"><span aria-hidden="true">▤</span> View tickets</a>
+            <a href="ticket_history.html" class="active" aria-current="page"><span aria-hidden="true">◷</span> History</a>
+            <a href="open_ticket.html"><span aria-hidden="true">＋</span> Open ticket</a>
+            <a href="faq.html"><span aria-hidden="true">ⓘ</span> FAQ</a>
+        </nav>
+    </header>
+    <main>
+        <div class="history_heading">
+            <div><h1>Ticket history</h1><p class="muted">A record of the requests your team has resolved.</p></div>
+            <a class="primary_btn" href="open_ticket.html">+ Open a ticket</a>
+        </div>
+        <div class="history_summary">
+            <div class="summary_icon" aria-hidden="true">◷</div>
+            <div><small>PAST REQUESTS</small><h3 id="resolved_count">0 tickets resolved</h3></div>
+            <p class="muted">Your previous conversations stay here for reference.</p>
+        </div>
+        <div class="history_filters">
+            <input type="search" id="search" placeholder="Search ticket history" aria-label="Search ticket history">
+            <select id="outcome" aria-label="Filter by outcome"><option value="all">All outcomes</option><option value="Resolved">Resolved</option></select>
+            <select id="sort" aria-label="Sort tickets"><option value="newest">Latest update first</option><option value="oldest">Oldest update first</option></select>
+        </div>
+        <div class="history_container">
+            <div class="table_heading"><span>TICKET</span><span>RESOLVED</span><span>OUTCOME</span></div>
+            <div id="tickets_container" aria-live="polite"><p class="empty_message">Loading ticket history...</p></div>
+        </div>
+        <div class="history_footer"><p id="showing_length" class="muted"></p><div id="pagination" aria-label="Pagination"></div></div>
+        <p class="muted history_note">Select a ticket to review its conversation and resolution.</p>
+    </main>
+</body>
+</html>
