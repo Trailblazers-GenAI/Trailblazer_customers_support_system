@@ -1,0 +1,36 @@
+body { display: flex; align-items: center; justify-content: center; padding: 30px; }
+.auth_container { display: flex; width: 100%; max-width: 1080px; min-height: 660px; background: var(--Surface); border-radius: 20px; overflow: hidden; box-shadow: 0 16px 45px #18243b18; }
+.dark_panel { width: 46%; background: var(--Dark_panel_gradient); color: white; padding: 42px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.dark_panel::before, .dark_panel::after { content: ''; position: absolute; width: 210px; height: 210px; border-radius: 50%; background: #ffffff08; pointer-events: none; }
+.dark_panel::before { right: -65px; top: -55px; }
+.dark_panel::after { left: -75px; bottom: -50px; }
+.dark_panel h2 { font-size: 38px; }
+.dark_panel p { color: #d4deef; }
+.preview_card { background: #ffffff15; padding: 24px; border-radius: 18px; margin-top: 45px; }
+.preview_title { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.preview_icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #a3e4d9; color: var(--Deep_navy); font-size: 24px; }
+.preview_line { height: 6px; background: #ffffff40; border-radius: 8px; margin-top: 15px; }
+.preview_line.short { width: 75%; }
+.preview_status { display: inline-block; margin-top: 18px; background: var(--Success_mint); color: var(--Deep_navy); border-radius: 20px; padding: 5px 12px; font-size: 11px; }
+.form_panel { width: 54%; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+.form_panel h1 { font-size: 34px; }
+.eyebrow { color: var(--Primary_blue); font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.form_panel form { margin-top: 24px; }
+.form_group { margin-bottom: 20px; }
+.form_group label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 8px; }
+.form_group input { width: 100%; }
+.password_field { position: relative; }
+.password_field input { padding-right: 65px; }
+.password_field button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: var(--Muted_text); font-size: 13px; }
+.form_panel .primary_btn { width: 100%; }
+.form_footer { text-align: center; font-size: 14px; margin-top: 35px; }
+.form_group small { display: block; margin-top: 7px; color: var(--Muted_text); }
+.mobile_logo { display: none; }
+@media (max-width: 700px) {
+    body { padding: 0; align-items: flex-start; background: var(--Surface); }
+    .auth_container { min-height: 100vh; border-radius: 0; box-shadow: none; }
+    .dark_panel { display: none; }
+    .form_panel { width: 100%; padding: 28px 24px; justify-content: flex-start; }
+    .mobile_logo { display: inline-flex; margin-bottom: 40px; }
+    .form_panel h1 { font-size: 29px; }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | PublicaAI Support</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script src="../js/login.js" type="module"></script>
+</head>
+<body>
+    <main class="auth_container">
+        <section class="dark_panel">
+            <span class="logo">
+                <img src="../images/support_logo.png" alt="PublicaAI Support logo">
+                PublicaAI Support
+            </span>
+            <div>
+                <h2>Support that moves you forward.</h2>
+                <p>Track requests, get answers, and stay in the loop from one simple place.</p>
+                <div class="preview_card">
+                    <div class="preview_title"><span class="preview_icon">+</span><strong>TICKET #2481<br>We’re on it.</strong></div>
+                    <div class="preview_line"></div><div class="preview_line short"></div>
+                    <span class="preview_status">IN PROGRESS</span>
+                </div>
+            </div>
+            <p>Personalized support, whenever you need it.</p>
+        </section>
+        <section class="form_panel">
+            <div class="mobile_logo">
+                <span class="logo">
+                    <img src="../images/support_logo.png" alt="PublicaAI Support logo">
+                    PublicaAI Support
+                </span>
+            </div>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Log in to your account</h1>
+            <p class="muted">Pick up right where your support request left off.</p>
+            <p id="registration_message" class="hidden" role="status">Account created successfully. You can now log in.</p>
+            <form id="login_form">
+                
+                <div class="form_group"><label for="email">Email address</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com" required></div>
+                <div class="form_group">
+                    <label for="password">Password</label>
+                    <div class="password_field"><input type="password" id="password" autocomplete="current-password" placeholder="Enter your password"  required><button type="button" id="show_password" aria-pressed="false">Show</button></div>
+                    
+                </div>
+                <p id="form_message" class="error" role="status"></p>
+                <button class="primary_btn" id="submit_btn" type="submit">Log in</button>
+            </form>
+            <p class="form_footer">New to PublicaAI Support? <a href="register.html">Create an account</a></p>
+        </section>
+    </main>
+</body>
+</html>
