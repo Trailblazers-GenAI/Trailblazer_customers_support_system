@@ -1,5 +1,6 @@
 const statusItemsContainer = document.getElementById("status_items");
 const ticketContainer = document.getElementById("tickets_table");
+const searchInput = document.getElementById("search");
 
 
 
@@ -14,8 +15,11 @@ function displayUser() {
 displayUser();
 
 let tickets = [];
+let activeStatus = "all";
 
 function RenderEachStatusNumber() {
+
+    if (tickets.length == 0) return;
 
     let all_status_length =  tickets.length;
     let open_status_length = tickets.filter(ticket => ticket.status.toLowerCase() == "open").length;
@@ -86,25 +90,52 @@ function renderTickets(tickets) {
 };
 
 function filterByStatus(status) {
-
-    let newTickets = status != "all" ? tickets.filter(ticket => ticket.status.toLowerCase() == status.toLowerCase()): tickets;
-
-    return newTickets;
+    return status !== "all"
+        ? tickets.filter(ticket => ticket.status.toLowerCase() === status.toLowerCase())
+        : tickets;
 };
 
+function filterBySearch(filteredTickets) {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) return filteredTickets;
 
+    return filteredTickets.filter(ticket => {
+        const ticketId = String(ticket.id ?? "").toLowerCase();
+        const displayId = `puai-00${ticketId}`;
+        const searchableText = [ticket.subject, ticket.description, ticket.category]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+        return ticketId.includes(query) || displayId.includes(query) || searchableText.includes(query);
+    });
+}
+
+function renderFilteredTickets() {
+    const filteredTickets = filterBySearch(filterByStatus(activeStatus));
+    renderTickets(filteredTickets);
+    document.getElementById("showing").textContent = `showing ${filteredTickets.length} of ${tickets.length}`;
+}
 
 fetch(`http://127.0.0.1:8000/tickets?user_id=${user.id}`)
-.then(res => res.json())
+
+.then(res => {
+    
+    
+    if(res.status == 404) {
+        return []
+    }
+    
+    return res.json()
+})
 .then(data => {
-    tickets = data;
+    console.log(user.id)
+    tickets = data ? data : [];
 
     // console.log(tickets)
     RenderEachStatusNumber();
 
-    renderTickets(tickets);
-
-    document.getElementById("showing").textContent = `showing ${tickets.length} of ${tickets.length}`
+    renderFilteredTickets();
 })
 
 
@@ -128,11 +159,12 @@ statusItemsContainer.addEventListener("click", e => {
         }
     }
 
-    let filterTickets = filterByStatus(status_item.dataset.status)
-
-    renderTickets(filterTickets);
+    activeStatus = status_item.dataset.status;
+    renderFilteredTickets();
 });
 
+
+searchInput.addEventListener("input", renderFilteredTickets);
 
 document.getElementById("logout").addEventListener("click", () => {
     localStorage.removeItem("user");

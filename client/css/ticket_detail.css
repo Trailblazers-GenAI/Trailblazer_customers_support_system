@@ -45,6 +45,10 @@
   margin-top: 30px;
 }
 
+main {
+  flex-grow: 1;
+}
+
 .coversation_container {
   background: var(--Surface);
   border: 1.5px solid var(--Borders);
