@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/ticket_detail.css">
+
+  <script src="../js/ticket_detail.js" defer></script>
+</head>
+<body>
+  <header>
+      <div class="logo_user_container">
+          <div class="logo">
+              <img src="../icons/support_logo.png" alt="PublicaAI support logo">
+              <p>PublicaAI Support</p>
+          </div>
+          <div class="user desktop">
+              <select name="user_detail" id="user_detail">
+                  <button>
+                      <selectedcontent>
+
+                      </selectedcontent>
+                  </button>
+                  <option class="hidden" value="user_name">
+                      <p class="first_letter">J</p>
+                      <p class="full_name">Jamie Okafor</p>
+                  </option>
+                  <option class="logout" value="logout">log out</option>
+              </select>
+          </div>
+          
+          <div class="mobile">
+              <p class="first_letter">J</p>
+          </div>
+      </div>
+
+      <nav>
+          <ul>
+              <li>
+                  <a href="./view_tickets.html">
+                      <div class="icon">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                              stroke-linejoin="round" aria-label="View tickets icon">
+                              <rect x="4" y="4.5" width="16" height="15" rx="2.2" />
+                              <path d="M8 9h8M8 13h8M8 17h5" />
+                          </svg>
+                      </div>
+                      <p>View tickets</p>
+                  </a>
+              </li>
+              <li>
+                  <a href="#">
+                      <div class="icon">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                              stroke-linejoin="round" aria-label="Ticket history icon">
+                              <circle cx="12" cy="12" r="8.5" />
+                              <path d="M12 7v5l3.5 2" />
+                          </svg>
+                      </div>
+                      <p>History</p>
+                  </a>
+              </li>
+              <li>
+                  <a href="./open_ticket.html">
+                      <div class="icon">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                              stroke-linejoin="round" aria-label="Open ticket icon">
+                              <path d="M12 5v14M5 12h14" />
+                          </svg>
+                      </div>
+                      <p>Open ticket</p>
+                  </a>
+              </li>
+              <li>
+                  <a href="#">
+                      <div class="icon">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="#3478F6" stroke-width="1.8" stroke-linecap="round"
+                              stroke-linejoin="round" aria-label="FAQ icon">
+                              <circle cx="12" cy="12" r="8.5" />
+                              <path d="M9.8 9a2.3 2.3 0 1 1 4.1 1.4c-.9 1-1.9 1.2-1.9 2.8M12 16.8v.1" />
+                          </svg>
+                      </div>
+                      <p>FAQ</p>
+                  </a>
+              </li>
+          </ul>
+      </nav>
+  </header>
+  <div class="layout_container">
+    <div class="header">
+      <div class="content">
+        <button id="back_to_view_tickets">All tickets</button>
+        <h1 id="ticket_subject"></h1>
+        <div id="ticket_detail" class="ticket_detail">
+        </div>
+      </div>
+      <p id="ticket_status" class="ticket_status desktop">In progress</p>
+    </div>
+
+    <div class="mobile status_container">
+      <p class="ticket_status">In progress</p>
+    </div>
+    <div class="flex_container">
+      <main>
+        <div class="coversation_container">
+          <div class="conversation_head">
+            <p>Conversation</p>
+            <p><span id="num_of_replies">2</span> replies</p>
+          </div>
+
+          <div class="conversation_body">
+
+            <div id="conversation_container">
+            </div>
+
+            <p class="instruction">You can reply below to keep the conversation going.</p>
+          </div>
+        </div>
+
+        <div class="reply_box">
+          <input type="text" id="reply" name="reply" placeholder="write a reply...">
+          <button id="send_message" class="paper-icon">
+            <svg xmlns="http://w3.org" viewBox="0 0 16 14" width="20" height="20">
+              <path d="M0 0l16 7-16 7 4-7z" fill="#3478F6"/>
+            </svg>
+          </button>
+
+        </div>
+      </main>  
+      <aside>
+        <div class="ticket_info">
+          <p>Ticket details</p>
+
+          <div class="key_value_container">
+            <div class="key">Category</div>
+            <div id="ticket_category" class="value">Account &amp; Billing </div>
+            <div class="key">Priority</div>
+            <div class="value"> Normal </div>
+            <div class="key">Last Updated</div>
+            <div id="ticket_last_update" class="value">2 hours ago</div>
+          </div>
+        </div>
+
+        <div class="required_more_info desktop">
+          <div class="required_head">
+            <div class="avatar">i</div>
+            <p>Need to add more details?</p>
+          </div>
+          <p class="required_message">Reply to this ticket and the support team will see your update.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

@@ -56,7 +56,9 @@ class TicketResponse(OrmBase):
 
 
 class MessageCreate(BaseModel):
+    user_id: int
     message: str
+    ticket_id: int
 
 class MessageResponse(OrmBase):
     id: int
