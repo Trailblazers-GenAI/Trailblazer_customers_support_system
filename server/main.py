@@ -124,14 +124,16 @@ def update_ticket(ticket_id: int, ticket_data: TicketUpdate, db : Session = Depe
 # @app.patch("/ticket/{ticket_id}/status")
 # def ticket_status_update(status: TicketStatusUpdate, db: Session = Depends(get_db)):
 
-@app.post("/ticket/message", status_code=status.HTTP_201_CREATED)
-def create_message(message_data: MessageCreate, db: Session = Depends(get_db)):
-    ticket = db.query(Ticket).filter(Ticket.id == message_data.ticket_id).first()
+@app.post("/ticket/{ticket_id}/message", status_code=status.HTTP_201_CREATED)
+def create_message(ticket_id: int, user_id: int, message_data: MessageCreate, db: Session = Depends(get_db)):
+    ticket = db.query(Ticket).filter(Ticket.id == ticket_id).first()
     if not ticket:
         raise HTTPException(status_code=404, detail="Ticket not found")
 
     new_message = TicketMessage(
-        **message_data.model_dump()
+        **message_data.model_dump(),
+        ticket_id = ticket_id,
+        user_id = user_id
     )
     db.add(new_message)
     db.commit()
