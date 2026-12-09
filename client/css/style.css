@@ -1,0 +1,15 @@
+
+:root {
+    --Primary_blue: #3478F6;
+    --Blue_gradient_highlight: #4D8CFF;
+    --Deep_navy: #18243B;
+    --Dark_panel_gradient: #253A65 to #172540;
+    --Page_background: #F5F7FC to #EEF3FA;
+    --Surface: #FFFFFF;
+    --Light_blue_accent: #EAF2FF;
+    --Muted_text: #69778D;
+    --Borders: #D9E0EA;
+    --Success_mint: #E7F5EF;
+    --In-progress_amber: #FFF3D8;
+    --Error_red: #C74740;  
+}
