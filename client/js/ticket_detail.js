@@ -9,12 +9,14 @@ const conversationContainer = document.getElementById("conversation_container");
 const numberOfReplies = document.getElementById("num_of_replies");
 
 
-let user = {
-    id: 1,
-    full_name: "Jamie Okafor",
-    email: "jamie@gmail.com",
-    created_at: "Nov 16, 2026"
- }
+let user = JSON.parse(localStorage.getItem("user"));
+
+function displayUser() {
+    document.getElementById("first_letter").textContent = user.full_name[0];
+    document.getElementById("full_name").textContent = user.full_name;
+}
+
+displayUser();
 
 let ticket_id = new URL(window.location.href).searchParams.get("id");
 
@@ -233,4 +235,9 @@ sendMessageBtn.addEventListener("click", e => {
     .catch(error => {
         console.log(error.message)
     });
+});
+
+document.getElementById("logout").addEventListener("click", () => {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
 });

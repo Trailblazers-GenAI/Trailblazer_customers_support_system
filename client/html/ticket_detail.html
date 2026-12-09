@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
-  <link rel="stylesheet" href="../css/header.css">
   <link rel="stylesheet" href="../css/ticket_detail.css">
+  <link rel="stylesheet" href="../css/nav.css"> 
 
   <script src="../js/ticket_detail.js" defer></script>
 </head>
@@ -24,10 +24,10 @@
                       </selectedcontent>
                   </button>
                   <option class="hidden" value="user_name">
-                      <p class="first_letter">J</p>
-                      <p class="full_name">Jamie Okafor</p>
+                      <p id="first_letter" class="first_letter"></p>
+                      <p id="full_name" class="full_name"></p>
                   </option>
-                  <option class="logout" value="logout">log out</option>
+                  <option id="logout" class="logout" value="logout">log out</option>
               </select>
           </div>
           
@@ -117,30 +117,6 @@
           <div class="conversation_body">
 
             <div id="conversation_container">
-              <div class="message_container">
-                <div class="message_head">
-                  <div class="avatar">J</div>
-                  <div class="message_details">
-                    <p class="user_name">Jamie Okafor</p>
-                    <time datetime="">Nov 14, 2026</time>
-                  </div>
-                </div>
-                <div class="message_content">
-                  <article>Hi, I’m trying to change the card linked to my account, but I get an error after saving. I’ve attached a screenshot of the message.</article>
-                </div>
-              </div>
-              <div class="message_container reply">
-                <div class="message_head">
-                  <div class="avatar support">R</div>
-                  <div class="message_details">
-                    <p class="user_name">Riley · Support team</p>
-                    <time datetime="">Nov 14, 2026</time>
-                  </div>
-                </div>
-                <div class="message_content">
-                  <article>Thanks for letting us know. Please try removing the saved card and adding it again. If the error continues, reply here and we’ll take a closer look.</article>
-                </div>
-              </div>
             </div>
 
             <p class="instruction">You can reply below to keep the conversation going.</p>

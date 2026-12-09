@@ -101,6 +101,7 @@
 
 .user_name {
   font-weight:  bold;
+  text-transform: capitalize;
 }
 
 .message_head time {
