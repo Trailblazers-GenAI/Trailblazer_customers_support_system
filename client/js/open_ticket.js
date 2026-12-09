@@ -1,8 +1,17 @@
 const form = document.getElementById("form");
 const submitBtn = document.getElementById("submit_form");
 const categorySelect = document.getElementById("category");
-const output = document.getElementById("output")
+const output = document.getElementById("output");
 
+
+let user = JSON.parse(localStorage.getItem("user"));
+
+function displayUser() {
+    document.getElementById("first_letter").textContent = user.full_name[0];
+    document.getElementById("full_name").textContent = user.full_name;
+}
+
+displayUser();
 
 function createNewTicket() {
 
@@ -44,7 +53,7 @@ function createNewTicket() {
      }
     
     let newMessage = {
-        user_id: 1,
+        user_id: user.id,
         category,
         subject,
         description
@@ -119,3 +128,8 @@ submitBtn.addEventListener("click", (e) => {
 
     createNewTicket();
 })
+
+document.getElementById("logout").addEventListener("click", () => {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+});

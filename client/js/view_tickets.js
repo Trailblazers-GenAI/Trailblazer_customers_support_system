@@ -2,6 +2,17 @@ const statusItemsContainer = document.getElementById("status_items");
 const ticketContainer = document.getElementById("tickets_table");
 
 
+
+let user = JSON.parse(localStorage.getItem("user"));
+
+function displayUser() {
+    
+    document.getElementById("first_letter").textContent = user.full_name[0];
+    document.getElementById("full_name").textContent = user.full_name;
+}
+
+displayUser();
+
 let tickets = [];
 
 function RenderEachStatusNumber() {
@@ -83,7 +94,7 @@ function filterByStatus(status) {
 
 
 
-fetch("http://127.0.0.1:8000/tickets")
+fetch(`http://127.0.0.1:8000/tickets?user_id=${user.id}`)
 .then(res => res.json())
 .then(data => {
     tickets = data;
@@ -122,3 +133,8 @@ statusItemsContainer.addEventListener("click", e => {
     renderTickets(filterTickets);
 });
 
+
+document.getElementById("logout").addEventListener("click", () => {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+});
