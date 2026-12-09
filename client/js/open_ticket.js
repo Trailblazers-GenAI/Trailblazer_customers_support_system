@@ -59,30 +59,38 @@ function createNewTicket() {
         description
     }
     
+    output.textContent = "Submitting your ticket...";
+    output.classList.remove("error", "success");
+
     fetch("http://127.0.0.1:8000/tickets", {
         method: "POST",
         headers: {
            "Content-Type": "application/json" 
         },
-
         body: JSON.stringify(newMessage)
     })
-    .then(res => {
-        return res.json()
+    .then(async res => {
+        const data = await res.json();
+        if (!res.ok) {
+            throw new Error(data.message || data.detail || "Unable to submit your ticket.");
+        }
+        return data;
     })
-
-    .then( data => {
-        console.log(data)
+    .then(data => {
+        output.classList.remove("error");
+        output.classList.add("success");
+        const ticketId = data.ticket?.id ?? data.ticket_id ?? data.id;
+        output.textContent = data.message || "Your ticket was submitted successfully.";
+        if (ticketId !== undefined) {
+            output.textContent += ` Ticket ID: ${ticketId}.`;
+        }
         form.reset();
     })
     .catch(error => {
         output.classList.remove("success");
-        output.classList.add("error")
+        output.classList.add("error");
         output.textContent = error.message;
-
-        console.log(error.message);
-        console.log(output.textContent)
-    })
+    });
 }
 
 
